@@ -1,16 +1,40 @@
 ﻿namespace Task_3_2
 {
+    /// <summary>
+    /// Задание 3-2.
+    /// </summary>
     internal class Program
     {
+        /// <summary>
+        /// Фигуры.
+        /// </summary>
         enum Figure
         {
+            /// <summary>
+            ///Фигура не выбрана.
+            /// </summary>
             None,
+
+            /// <summary>
+            /// Куб.
+            /// </summary>
             Cube,
-            Sphere,
-            Cilynder,
+
+            /// <summary>
+            /// Шар.
+            /// </summary>
+            Ball,
+
+            /// <summary>
+            /// Цилиндр.
+            /// </summary>
+            Cylinder,
         }
 
-        static void Main(string[] args)
+        /// <summary>
+        /// Основная функция.
+        /// </summary>
+        static void Main()
         {
             do
             {
@@ -18,21 +42,27 @@
                 switch (figure)
                 {
                     case Figure.Cube:
+                    {
                         double side = GetPositiveNumber("Введите грань куба = ");
                         double volume = GetCubeVolume(side);
                         Console.WriteLine($"Объем куба {volume}");
                         break;
-                    case Figure.Sphere:
+                    }
+                    case Figure.Ball:
+                    {
                         double radius = GetPositiveNumber("Введите радиус = ");
-                        volume = GetShereVolume(radius);
-                        Console.WriteLine($"Объем сферы {volume}");
+                        double volume = GetBallVolume(radius);
+                        Console.WriteLine($"Объем шара {volume}");
                         break;
-                    case Figure.Cilynder:
+                    }
+                    case Figure.Cylinder:
+                    {
                         double height = GetPositiveNumber("Введите высоту цилиндра = ");
-                        radius = GetPositiveNumber("Введите радиус = ");
-                        volume = GetCilynderVolume(height, radius);
-                        Console.WriteLine($"Объем цидиндра {volume}");
+                        double radius = GetPositiveNumber("Введите радиус = ");
+                        double volume = GetCylinderVolume(height, radius);
+                        Console.WriteLine($"Объем цилиндра {volume}");
                         break;
+                    }
                     default:
                         Console.WriteLine("Нет такой фигуры");
                         break;
@@ -41,21 +71,42 @@
             while (Exit());
         }
 
-        private static double GetCilynderVolume(double height, double radius)
+        /// <summary>
+        /// Получает объем цилиндра.
+        /// </summary>
+        /// <param name="height"> Высота цилиндра. </param>
+        /// <param name="radius"> Радиус основания цилиндра. </param>
+        /// <returns> Объем цилиндра.</returns>
+        private static double GetCylinderVolume(double height, double radius)
         {
             return Math.PI * radius * radius * height;
         }
 
-        private static double GetShereVolume(double radius)
+        /// <summary>
+        /// Получает объем шара.
+        /// </summary>
+        /// <param name="radius"> Радиус шара.</param>
+        /// <returns> Объем шара. </returns>
+        private static double GetBallVolume(double radius)
         {
-            return 4.0 / 3 * Math.PI * Math.Pow(radius, 3);
+            return 4.0 / 3.0 * Math.PI * Math.Pow(radius, 3.0);
         }
 
+        /// <summary>
+        /// Получает объем куба.
+        /// </summary>
+        /// <param name="side"> Грань куба. </param>
+        /// <returns> Объем куба. </returns>
         private static double GetCubeVolume(double side)
         {
-            return Math.Pow(side, 3);
+            return Math.Pow(side, 3.0);
         }
 
+        /// <summary>
+        /// Получает положительное вещественное число.
+        /// </summary>
+        /// <param name="message"> Сообщение пользователю. </param>
+        /// <returns> Положительное вещественное число. </returns>
         private static double GetPositiveNumber(string message)
         {
             while (true)
@@ -70,6 +121,11 @@
             }
         }
 
+        /// <summary>
+        /// Получает вещественное число.
+        /// </summary>
+        /// <param name="message"> Сообщение пользователю. </param>
+        /// <returns> Вещественно число. </returns>
         private static double GetNumber(string message = "")
         {
             while (true)
@@ -84,14 +140,19 @@
             }
         }
 
+        /// <summary>
+        /// Получает название фигуры.
+        /// </summary>
+        /// <param name="message"> Сообщение пользователю. </param>
+        /// <returns> Название фигуры. </returns>
         private static Figure GetFigure(string message)
         {
             while (true)
             {
                 Console.WriteLine(message);
-                Console.WriteLine($"Для выбора куба введите - {(int)Figure.Cube} или Cube");
-                Console.WriteLine($"Для выбора шара введите - {(int)Figure.Sphere} или Sphere");
-                Console.WriteLine($"Для выбора цилиндра введите - {(int)Figure.Cilynder} или Cilynder");
+                Console.WriteLine($"Для выбора куба введите - {ToString(Figure.Cube)}");
+                Console.WriteLine($"Для выбора шара введите - {ToString(Figure.Ball)}");
+                Console.WriteLine($"Для выбора цилиндра введите - {ToString(Figure.Cylinder)}");
                 if (Enum.TryParse(Console.ReadLine(), ignoreCase: true, out Figure figure))
                 {
                     return figure;
@@ -101,18 +162,30 @@
             }
         }
 
+        /// <summary>
+        /// Преобразует в строковое представление название фигуры.
+        /// </summary>
+        /// <param name="figure"> Фигура. </param>
+        /// <returns> Строка в формате номер фигуры и ее название. </returns>
+        private static string ToString(Figure figure)
+        {
+            return $"{figure:D} или {figure}";
+        }
+
+        /// <summary>
+        /// Получает от пользователя информацию о намерении продолжать программу.
+        /// </summary>
+        /// <returns> <see cref="true"/>, если пользователь желает продолжить программу,
+        /// иначе -- <see cref="false"/>. </returns>
         private static bool Exit()
         {
             Console.WriteLine("Продолжить? да/нет");
             string? input = Console.ReadLine();
-            if (input == "да" || input == "yes" || input == "д" || input == "y"
-                || input == "Да" || input == "Yes" || input == "Д" || input == "Y"
-                || input == "ДА" || input == "YES")
-            {
-                return true;
-            }
 
-            return false;
+            return string.Equals(input, "да", StringComparison.InvariantCultureIgnoreCase)
+                || string.Equals(input, "yes", StringComparison.InvariantCultureIgnoreCase)
+                || string.Equals(input, "д", StringComparison.InvariantCultureIgnoreCase)
+                || string.Equals(input, "y", StringComparison.InvariantCultureIgnoreCase);
         }
     }
 }
