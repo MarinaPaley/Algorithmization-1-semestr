@@ -13,14 +13,14 @@
             None,
 
             /// <summary>
-            /// Отрицательное число.
-            /// </summary>
-            ErrorLessOrEqualZero,
-
-            /// <summary>
             /// Неправильное преобразование к вещественному числу.
             /// </summary>
             ConvertToDouble,
+
+            /// <summary>
+            /// Отрицательное число.
+            /// </summary>
+            ErrorLessOrEqualZero,
 
             /// <summary>
             /// Левая граница больше правой.
@@ -31,14 +31,13 @@
         /// <summary>
         /// Основная функция.
         /// </summary>
-        /// <param name="args"> Формальные параметры. </param>
-        static void Main(string[] args)
+        static void Main()
         {
             var left = GetDouble("Введите левую границу отрезка = ");
             var right = GetDouble("Введите правую границу отрезка = ");
             CheckRange(left, right);
 
-            var step = GetpositiveNumber("Введите шаг расчета = ");
+            var step = GetPositiveNumber("Введите шаг расчета = ");
 
             Iterate(left, right, step);
         }
@@ -106,7 +105,7 @@
         /// <param name="message"> Сообщение пользователю. </param>
         /// <returns> Сторона многоугольника. </returns>
         /// <remarks> Аварийно закрывает программу при неправильном вводе с кодом ошибки <see cref="CodeError.ErrorLessOrEqualZero"/>.</remarks>
-        private static double GetpositiveNumber(string message)
+        private static double GetPositiveNumber(string message)
         {
             double result = GetDouble(message);
 
@@ -136,13 +135,13 @@
         }
 
         /// <summary>
-        /// Аварийно завергает работу програграммы.
+        /// Аварийно завершает работу программу.
         /// </summary>
-        /// <param name="messge"> Сообщение пользователю.  </param>
+        /// <param name="message"> Сообщение пользователю.  </param>
         /// <param name="errorCode"> Код ошибки. </param>
-        private static void Exit(string messge, ErrorCode errorCode)
+        private static void Exit(string message, ErrorCode errorCode)
         {
-            Console.WriteLine(messge);
+            Console.WriteLine(message);
             Environment.Exit((int)errorCode);
         }
     }
