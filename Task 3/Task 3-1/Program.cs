@@ -85,26 +85,28 @@
         /// </summary>
         /// <param name="message"> Сообщение пользователю. </param>
         /// <returns> Вещественное число.</returns>
-        /// <remarks> Аварийно завершает программу с кодом ошибки.</remarks>
+        /// <remarks> Аварийно завершает программу с кодом ошибки
+        /// <see cref="ErrorCode.ConvertToDouble"/>.</remarks>
         private static double GetDouble(string message)
         {
             Console.Write(message);
             string? input = Console.ReadLine();
             if (!double.TryParse(input, out double result))
             {
-                Exit("Введено не целое число", ErrorCode.ConvertToDouble);
+                Exit("Введено не число", ErrorCode.ConvertToDouble);
             }
 
             return result;
         }
- 
+
 
         /// <summary>
         /// Получаем сторону многоугольника.
         /// </summary>
         /// <param name="message"> Сообщение пользователю. </param>
         /// <returns> Сторона многоугольника. </returns>
-        /// <remarks> Аварийно закрывает программу при неправильном вводе с кодом ошибки <see cref="CodeError.ErrorLessOrEqualZero"/>.</remarks>
+        /// <remarks> Аварийно закрывает программу при неправильном вводе с кодом ошибки
+        /// <see cref="ErrorCode.ErrorLessOrEqualZero"/>.</remarks>
         private static double GetPositiveNumber(string message)
         {
             double result = GetDouble(message);
