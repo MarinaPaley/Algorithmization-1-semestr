@@ -21,7 +21,7 @@ a += x;
 var - 
 
 //var - int
-var n = GetInt("Введите конечное число");
+var n = GetNumber("Введите конечное число");
 var count = 0;
 var sum = 0;
 for(var i = 1; i <= n; ++i)
@@ -40,4 +40,18 @@ Console.WriteLine($"Количество чисел {count}");
 private static bool IsDivide(int number)
 {
 	return (number % 3) == 0 && (number % 5) != 0;
+}
+
+private static int GetNumber(string message = "")
+{
+	while (true)
+	{
+		Console.Write(message);
+		if (int.TryParse(Console.ReadLine(), out var number))
+		{
+			return number;
+		}
+
+		Console.WriteLine("Введено не число, попробуйте еще раз.");
+	}
 }
