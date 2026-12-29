@@ -2,7 +2,7 @@ for(int i = start; i < finish; ++i)
 {
 	...
 }
-
+ i = 0;
 i++ - инкремент => i = i + 1; => 
 		j = i++; => j = i; i = i + 1;
 		Напечатаем j = 0, i = 1;
@@ -35,7 +35,7 @@ for(var i = 1; i <= n; ++i)
 Console.WriteLine($"Количество чисел {count}");
 
 ///<summary> Проверяет делится ли на 3 без остатка и не делится на 5. </summary>
-///<param="number"> Число. </param>
+///<param name="number"> Число. </param>
 ///<returns> <see langword="true"/>, если выполняется условие, иначе <see langword="false"/>.</returns>
 private static bool IsDivide(int number)
 {
